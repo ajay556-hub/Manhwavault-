@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>ManhwaVault - Review Website</title>  
+    <style>  
+        /* Global Styles */  
+        :root {  
+            --primary-color: #6a5acd;  
+            --secondary-color: #9370db;  
+            --dark-color: #333;  
+            --light-color: #f4f4f4;  
+            --danger-color: #dc3545;  
+            --success-color: #28a745;  
+        }  * {  
+        margin: 0;  
+        padding: 0;  
+        box-sizing: border-box;  
+    }  
+
+    body {  
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
+        line-height: 1.6;  
+        background-color: #f9f9f9;  
+        color: #333;  
+    }  
+
+    .container {  
+        max-width: 1200px;  
+        margin: 0 auto;  
+        padding: 0 15px;  
+    }  
+
+    a {  
+        text-decoration: none;  
+        color: var(--primary-color);  
+    }  
+
+    /* Header */  
+    header {  
+        background-color: white;  
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
+        padding: 15px 0;  
+        position: sticky;  
+        top: 0;  
+        z-index: 100;  
+    }  
+
+    .logo {  
+        font-size: 1.5rem;  
+        color: var(--primary-color);  
+        font-weight: bold;  
+        text-align: center;  
+        margin-bottom: 10px;  
+    }  
+
+    nav ul {  
+        display: flex;  
+        list-style: none;  
+        justify-content: center;  
+    }  
+
+    nav ul li {  
+        margin: 0 10px;  
+    }  
+
+    nav ul li a {  
+        color: var(--dark-color);  
+        font-weight: 500;  
+        font-size: 0.9rem;  
+    }  
+
+    /* Main Content */  
+    main {  
+        padding: 20px 0;  
+    }  
+
+    /* Homepage Styles */  
+    .search-section {  
+        margin-bottom: 20px;  
+        display: flex;  
+        gap: 8px;  
+    }  
+
+    .search-section input {  
+        flex: 1;  
+        padding: 8px;  
+        border: 1px solid #ddd;  
+        border-radius: 4px;  
+        font-size: 0.9rem;  
+    }  
+
+    .search-section button {  
+        padding: 8px 15px;  
+        background-color: var(--primary-color);  
+        color: white;  
+        border: none;  
+        border-radius: 4px;  
+        cursor: pointer;  
+        font-size: 0.9rem;  
+    }  
+
+    .manhwa-grid {  
+        display: grid;  
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));  
+        gap: 15px;  
+    }  
+
+    .manhwa-card {  
+        background-color: white;  
+        border-radius: 8px;  
+        overflow: hidden;  
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
+    }  
+
+    .manhwa-card img {  
+        width: 100%;  
+        height: 200px;  
+        object-fit: cover;  
+    }  
+
+    .manhwa-info {  
+        padding: 10px;  
+    }  
+
+    .manhwa-info h3 {  
+        margin-bottom: 5px;  
+        font-size: 0.9rem;  
+        white-space: nowrap;  
+        overflow: hidden;  
+        text-overflow: ellipsis;  
+    }  
+
+    .rating {  
+        display: flex;  
+        align-items: center;  
+        margin-bottom: 5px;  
+        color: #ffc107;  
+        font-size: 0.8rem;  
+    }  
+
+    .tags {  
+        display: flex;  
+        flex-wrap: wrap;  
+        gap: 3px;  
+    }  
+
+    .tag {  
+        background-color: var(--light-color);  
+        padding: 2px 5px;  
+        border-radius: 3px;  
+        font-size: 0.7rem;  
+    }  
+
+    /* Review Page Styles */  
+    .manhwa-detail {  
+        background-color: white;  
+        padding: 15px;  
+        border-radius: 8px;  
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
+        margin-bottom: 20px;  
+    }  
+
+    .manhwa-poster img {  
+        width: 100%;  
+        border-radius: 8px;  
+        margin-bottom: 15px;  
+    }  
+
+    .manhwa-meta h1 {  
+        font-size: 1.3rem;  
+        margin-bottom: 8px;  
+    }  
+
+    .rating-lg {  
+        margin-bottom: 10px;  
+        font-size: 1rem;  
+    }  
+
+    .genres {  
+        display: flex;  
+        flex-wrap: wrap;  
+        gap: 5px;  
+        margin-bottom: 10px;  
+    }  
+
+    .genre {  
+        background-color: var(--primary-color);  
+        color: white;  
+        padding: 3px 8px;  
+        border-radius: 3px;  
+        font-size: 0.8rem;  
+    }  
+
+    .manhwa-description {  
+        margin-top: 15px;  
+        line-height: 1.6;  
+        font-size: 0.9rem;  
+    }  
+
+    /* Comments Section */  
+    .comments-section {  
+        background-color: white;  
+        padding: 15px;  
+        border-radius: 8px;  
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
+    }  
+
+    .comment-form {  
+        margin-bottom: 15px;  
+    }  
+
+    .comment-form textarea {  
+        width: 100%;  
+        padding: 8px;  
+        border: 1px solid #ddd;  
+        border-radius: 4px;  
+        margin-bottom: 8px;  
+        min-height: 80px;  
+        font-family: inherit;  
+        font-size: 0.9rem;  
+    }  
+
+    .comment-form button {  
+        padding: 8px 15px;  
+        background-color: var(--primary-color);  
+        color: white;  
+        border: none;  
+        border-radius: 4px;  
+        cursor: pointer;  
+        font-size: 0.9rem;  
+    }  
+
+    .comment {  
+        padding: 10px 0;  
+        border-bottom: 1px solid #eee;  
+        font-size: 0.9rem;  
+    }  
+
+    .comment-header {  
+        display: flex;  
+        justify-content: space-between;  
+        margin-bottom: 5px;  
+    }  
+
+    .comment-author {  
+        font-weight: bold;  
+    }  
+
+    .comment-date {  
+        color: #777;  
+        font-size: 0.8rem;  
+    }  
+
+    .comment-actions {  
+        display: flex;  
+        gap: 8px;  
+        margin-top: 5px;  
+    }  
+
+    .comment-actions button {  
+        background: none;  
+        border: none;  
+        color: #777;  
+        cursor: pointer;  
+        font-size: 0.8rem;  
+    }  
+
+    .like-count {  
+        margin-left: 3px;  
+    }  
+
+    /* Admin Page Styles */  
+    .admin-section {  
+        background-color: white;  
+        padding: 15px;  
+        border-radius: 8px;  
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
+        margin-bottom: 20px;  
+    }  
+
+    .form-group {  
+        margin-bottom: 15px;  
+    }  
+
+    .form-group label {  
+        display: block;  
+        margin-bottom: 5px;  
+        font-weight: 500;  
+        font-size: 0.9rem;  
+    }  
+
+    .form-group input,  
+    .form-group textarea {  
+        width: 100%;  
+        padding: 8px;  
+        border: 1px solid #ddd;  
+        border-radius: 4px;  
+        font-family: inherit;  
+        font-size: 0.9rem;  
+    }  
+
+    .form-group textarea {  
+        min-height: 100px;  
+    }  
+
+    button[type="submit"] {  
+        padding: 8px 15px;  
+        background-color: var(--primary-color);  
+        color: white;  
+        border: none;  
+        border-radius: 4px;  
+        cursor: pointer;  
+        font-size: 0.9rem;  
+        width: 100%;  
+    }  
+
+    .manhwa-list-item {  
+        padding: 10px 0;  
+        border-bottom: 1px solid #eee;  
+        font-size: 0.9rem;  
+    }  
+
+    .manhwa-list-actions {  
+        display: flex;  
+        gap: 8px;  
+        margin-top: 5px;  
+    }  
+
+    .manhwa-list-actions button {  
+        padding: 4px 8px;  
+        border: none;  
+        border-radius: 4px;  
+        cursor: pointer;  
+        font-size: 0.8rem;  
+    }  
+
+    .edit-btn {  
+        background-color: #ffc107;  
+        color: #333;  
+    }  
+
+    .delete-btn {  
+        background-color: var(--danger-color);  
+        color: white;  
+    }  
+
+    /* Auth Pages */  
+    .auth-container {  
+        max-width: 400px;  
+        margin: 30px auto;  
+        padding: 20px;  
+        background-color: white;  
+        border-radius: 8px;  
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
+    }  
+
+    .auth-container h2 {  
+        margin-bottom: 20px;  
+        text-align: center;  
+    }  
+
+    .auth-form .form-group {  
+        margin-bottom: 15px;  
+    }  
+
+    .auth-form button {  
+        width: 100%;  
+        padding: 10px;  
+        background-color: var(--primary-color);  
+        color: white;  
+        border: none;  
+        border-radius: 4px;  
+        cursor: pointer;  
+        font-size: 1rem;  
+    }  
+
+    .auth-link {  
+        text-align: center;  
+        margin-top: 15px;  
+        font-size: 0.9rem;  
+    }  
+
+    /* Footer */  
+    footer {  
+        background-color: var(--dark-color);  
+        color: white;  
+        text-align: center;  
+        padding: 15px 0;  
+        margin-top: 30px;  
+        font-size: 0.8rem;  
+    }  
+
+    /* Utility Classes */  
+    .hidden {  
+        display: none !important;  
+    }  
+
+    .loading {  
+        text-align: center;  
+        padding: 20px;  
+        color: #666;  
+    }  
+
+    .error {  
+        color: var(--danger-color);  
+        text-align: center;  
+        padding: 20px;  
+    }  
+
+    /* Page Transitions */  
+    .page {  
+        display: none;  
+    }  
+
+    .page.active {  
+        display: block;  
+    }  
+</style>
+
+</head>  
+<body>  
+    <!-- Header -->  
+    <header>  
+        <div class="container">  
+            <h1 class="logo">ManhwaVault</h1>  
+            <nav>  
+                <ul>  
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>  
+                    <li><a href="#" id="loginLink" onclick="showPage('login')">Login</a></li>  
+                    <li><a href="#" id="adminLink" class="hidden" onclick="showPage('admin')">Admin</a></li>  
+                </ul>  
+            </nav>  
+        </div>  
+    </header>  
+
+    <!-- Main Content - Pages -->  
+    <main class="container">  
+        <!-- Home Page -->  
+        <div id="home-page" class="page active">  
+            <section class="search-section">  
+                <input type="text" id="searchInput" placeholder="Search manhwa...">  
+                <button id="searchButton">Search</button>  
+            </section>  
+
+            <section class="manhwa-grid" id="manhwaGrid">  
+                <div class="loading">Loading reviews...</div>  
+            </section>  
+        </div>  
+
+        <!-- Review Page -->  
+        <div id="review-page" class="page">  
+            <section class="manhwa-detail" id="manhwaDetail">  
+                <!-- Manhwa details will be loaded here dynamically -->  
+            </section>  
+
+            <section class="comments-section">  
+                <h2>Comments</h2>  
+                <div class="comment-form hidden" id="commentForm">  
+                    <textarea id="commentText" placeholder="Add your comment..."></textarea>  
+                    <button id="submitComment">Post Comment</button>  
+                </div>  
+                <div class="comments-list" id="commentsList">  
+                    <!-- Comments will be loaded here dynamically -->  
+                </div>  
+            </section>  
+        </div>  
+
+        <!-- Admin Page -->  
+        <div id="admin-page" class="page">  
+            <section class="admin-section">  
+                <h2>Add New Manhwa Review</h2>  
+                <form id="manhwaForm">  
+                    <div class="form-group">  
+                        <label for="title">Title</label>  
+                        <input type="text" id="title" required>  
+                    </div>  
+                    <div class="form-group">  
+                        <label for="description">Description</label>  
+                        <textarea id="description" required></textarea>  
+                    </div>  
+                    <div class="form-group">  
+                        <label for="imageUrl">Image URL</label>  
+                        <input type="url" id="imageUrl" required>  
+                    </div>  
+                    <div class="form-group">  
+                        <label for="rating">Rating (1-10)</label>  
+                        <input type="number" id="rating" min="1" max="10" required>  
+                    </div>  
+                    <div class="form-group">  
+                        <label for="genres">Genres (comma separated)</label>  
+                        <input type="text" id="genres" placeholder="Action, Fantasy, Adventure" required>  
+                    </div>  
+                    <div class="form-group">  
+                        <label for="tags">Tags (comma separated)</label>  
+                        <input type="text" id="tags" placeholder="OP MC, Reincarnation, Dungeons">  
+                    </div>  
+                    <button type="submit">Submit Review</button>  
+                </form>  
+            </section>  
+
+            <section class="existing-manhwa">  
+                <h2>Existing Reviews</h2>  
+                <div class="manhwa-list" id="manhwaList">  
+                    <!-- Existing reviews will be listed here -->  
+                </div>  
+            </section>  
+        </div>  
+
+        <!-- Login Page -->  
+        <div id="login-page" class="page">  
+            <div class="auth-container">  
+                <h2>Login</h2>  
+                <form class="auth-form" id="loginForm">  
+                    <div class="form-group">  
+                        <label for="loginEmail">Email</label>  
+                        <input type="email" id="loginEmail" required>  
+                    </div>  
+                    <div class="form-group">  
+                        <label for="loginPassword">Password</label>  
+                        <input type="password" id="loginPassword" required>  
+                    </div>  
+                    <button type="submit">Login</button>  
+                </form>  
+                <div class="auth-link">  
+                    Don't have an account? <a href="#" onclick="showPage('register')">Register</a>  
+                </div>  
+            </div>  
+        </div>  
+
+        <!-- Register Page -->  
+        <div id="register-page" class="page">  
+            <div class="auth-container">  
+                <h2>Register</h2>  
+                <form class="auth-form" id="registerForm">  
+                    <div class="form-group">  
+                        <label for="registerEmail">Email</label>  
+                        <input type="email" id="registerEmail" required>  
+                    </div>  
+                    <div class="form-group">  
+                        <label for="registerPassword">Password</label>  
+                        <input type="password" id="registerPassword" required>  
+                    </div>  
+                    <div class="form-group">  
+                        <label for="registerUsername">Username</label>  
+                        <input type="text" id="registerUsername" required>  
+                    </div>  
+                    <button type="submit">Register</button>  
+                </form>  
+                <div class="auth-link">  
+                    Already have an account? <a href="#" onclick="showPage('login')">Login</a>  
+                </div>  
+            </div>  
+        </div>  
+    </main>  
+
+    <!-- Footer -->  
+    <footer>  
+        <div class="container">  
+            <p>&copy; 2023 ManhwaVault. All rights reserved.</p>  
+        </div>  
+    </footer>  
+
+    <!-- Firebase and App Scripts -->  
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>  
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>  
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>  
+    <script>  
+        // Firebase Configuration  
+        const firebaseConfig = {  
+            apiKey: "AIzaSyDyD96srYDnrwog6iUwhO75J3sQg9O4rXg",  
+            authDomain: "manhwavault-f0643.firebaseapp.com",  
+            projectId: "manhwavault-f0643",  
+            storageBucket: "manhwavault-f0643.firebasestorage.app",  
+            messagingSenderId: "936961284847",  
+            appId: "1:936961284847:web:a3eb535b5ed2e42933991a"  
+        };  
+
+        // Initialize Firebase  
+        firebase.initializeApp(firebaseConfig);  
+        const auth = firebase.auth();  
+        const db = firebase.firestore();  
+
+        // App State  
+        let currentManhwaId = null;  
+
+        // Page Navigation  
+        function showPage(pageId) {  
+            document.querySelectorAll('.page').forEach(page => {  
+                page.classList.remove('active');  
+            });  
+            document.getElementById(`${pageId}-page`).classList.add('active');  
+              
+            // Load specific page content  
+            if (pageId === 'home') {  
+                loadManhwaReviews();  
+            } else if (pageId === 'admin') {  
+                checkAdminStatus();  
+            }  
+        }  
+
+        // Check Authentication State  
+        auth.onAuthStateChanged(user => {  
+            if (user) {  
+                document.getElementById('loginLink').textContent = 'Logout';  
+                document.getElementById('loginLink').setAttribute('onclick', 'logout()');  
+                  
+                // Check if admin (replace with your admin email)  
+                if (user.email === 'admin@example.com') {  
+                    document.getElementById('adminLink').classList.remove('hidden');  
+                } else {  
+                    document.getElementById('adminLink').classList.add('hidden');  
+                }  
+                  
+                // Show comment form if on review page  
+                if (document.getElementById('review-page').classList.contains('active')) {  
+                    document.getElementById('commentForm').classList.remove('hidden');  
+                }  
+            } else {  
+                document.getElementById('loginLink').textContent = 'Login';  
+                document.getElementById('loginLink').setAttribute('onclick', 'showPage("login")');  
+                document.getElementById('adminLink').classList.add('hidden');  
+                document.getElementById('commentForm').classList.add('hidden');  
+            }  
+        });  
+
+        // Logout Function  
+        function logout() {  
+            auth.signOut().then(() => {  
+                showPage('home');  
+            });  
+        }  
+
+        // Check Admin Status  
+        function checkAdminStatus() {  
+            const user = auth.currentUser;  
+            if (!user || user.email !== 'admin@example.com') {  
+                alert('Admin access only');  
+                showPage('home');  
+                return;  
+            }  
+            loadExistingManhwas();  
+        }  
+
+        // Home Page Functions  
+        function loadManhwaReviews(searchTerm = '') {  
+            const manhwaGrid = document.getElementById('manhwaGrid');  
+            manhwaGrid.innerHTML = '<div class="loading">Loading reviews...</div>';  
+              
+            let query = db.collection('manhwas');  
+              
+            if (searchTerm) {  
+                query = query.where('title', '>=', searchTerm)  
+                            .where('title', '<=', searchTerm + '\uf8ff');  
+            }  
+              
+            query.get().then(snapshot => {  
+                manhwaGrid.innerHTML = '';  
+                  
+                if (snapshot.empty) {  
+                    manhwaGrid.innerHTML = '<div class="no-results">No manhwa reviews found.</div>';  
+                    return;  
+                }  
+                  
+                snapshot.forEach(doc => {  
+                    const manhwa = doc.data();  
+                    const manhwaCard = document.createElement('div');  
+                    manhwaCard.className = 'manhwa-card';  
+                    manhwaCard.innerHTML = `  
+                        <img src="${manhwa.imageUrl}" alt="${manhwa.title}" loading="lazy">  
+                        <div class="manhwa-info">  
+                            <h3>${manhwa.title}</h3>  
+                            <div class="rating">  
+                                ${'★'.repeat(Math.round(manhwa.rating/2))}${'☆'.repeat(5 - Math.round(manhwa.rating/2))}  
+                                <span>(${manhwa.rating}/10)</span>  
+                            </div>  
+                            <div class="tags">  
+                                ${manhwa.tags ? manhwa.tags.split(',').map(tag => `<span class="tag">${tag.trim()}</span>`).join('') : ''}  
+                            </div>  
+                        </div>  
+                    `;  
+                    manhwaCard.addEventListener('click', () => {  
+                        currentManhwaId = doc.id;  
+                        showManhwaDetail(manhwa);  
+                        showPage('review');  
+                    });  
+                    manhwaGrid.appendChild(manhwaCard);  
+                });  
+            }).catch(error => {  
+                manhwaGrid.innerHTML = `<div class="error">Error loading reviews: ${error.message}</div>`;  
+            });  
+        }  
+
+        // Show Manhwa Detail  
+        function showManhwaDetail(manhwa) {  
+            const manhwaDetail = document.getElementById('manhwaDetail');  
+            manhwaDetail.innerHTML = `  
+                <div class="manhwa-poster">  
+                    <img src="${manhwa.imageUrl}" alt="${manhwa.title}">  
+                </div>  
+                <div class="manhwa-meta">  
+                    <h1>${manhwa.title}</h1>  
+                    <div class="rating-lg">  
+                        ${'★'.repeat(Math.round(manhwa.rating/2))}${'☆'.repeat(5 - Math.round(manhwa.rating/2))}  
+                        <span>(${manhwa.rating}/10)</span>  
+                    </div>  
+                    <div class="genres">  
+                        ${manhwa.genres.split(',').map(genre => `<span class="genre">${genre.trim()}</span>`).join('')}  
+                    </div>  
+                    <div class="manhwa-description">  
+                        <p>${manhwa.description}</p>  
+                    </div>  
+                </div>  
+            `;  
+            loadComments();  
+        }  
+
+        // Load Comments  
+        function loadComments() {  
+            const commentsList = document.getElementById('commentsList');  
+            commentsList.innerHTML = '<div class="loading">Loading comments...</div>';  
+              
+            db.collection('comments')  
+                .where('manhwaId', '==', currentManhwaId)  
+                .orderBy('timestamp', 'desc')  
+                .get()  
+                .then(snapshot => {  
+                    commentsList.innerHTML = '';  
+                      
+                    if (snapshot.empty) {  
+                        commentsList.innerHTML = '<div class="no-comments">No comments yet. Be the first to comment!</div>';  
+                        return;  
+                    }  
+                      
+                    snapshot.forEach(doc => {  
+                        const comment = doc.data();  
+                        const commentElement = document.createElement('div');  
+                        commentElement.className = 'comment';  
+                        commentElement.innerHTML = `  
+                            <div class="comment-header">  
+                                <span class="comment-author">${comment.authorName || comment.authorEmail}</span>  
+                                <span class="comment-date">${new Date(comment.timestamp?.toDate()).toLocaleString()}</span>  
+                            </div>  
+                            <p>${comment.text}</p>  
+                            <div class="comment-actions">  
+                                <button><i class="far fa-thumbs-up"></i><span class="like-count">${comment.likes || 0}</span></button>  
+                                <button><i class="far fa-thumbs-down"></i></button>  
+                                ${auth.currentUser?.uid === comment.authorId ? '<button class="delete-comment" data-id="${doc.id}">Delete</button>' : ''}  
+                            </div>  
+                        `;  
+                        commentsList.appendChild(commentElement);  
+                    });  
+                })  
+                .catch(error => {  
+                    commentsList.innerHTML = `<div class="error">Error loading comments: ${error.message}</div>`;  
+                });  
+        }  
+
+        // Search Functionality  
+        document.getElementById('searchButton').addEventListener('click', () => {  
+            const searchTerm = document.getElementById('searchInput').value.trim();  
+            loadManhwaReviews(searchTerm);  
+        });  
+
+        // Login Form  
+        document.getElementById('loginForm').addEventListener('submit', (e) => {  
+            e.preventDefault();  
+            const email = document.getElementById('loginEmail').value;  
+            const password = document.getElementById('loginPassword').value;  
+              
+            auth.signInWithEmailAndPassword(email, password)  
+                .then(() => {  
+                    showPage('home');  
+                })  
+                .catch(error => {  
+                    alert(`Login failed: ${error.message}`);  
+                });  
+        });  
+
+        // Register Form  
+        document.getElementById('registerForm').addEventListener('submit', (e) => {  
+            e.preventDefault();  
+            const email = document.getElementById('registerEmail').value;  
+            const password = document.getElementById('registerPassword').value;  
+            const username = document.getElementById('registerUsername').value;  
+              
+            auth.createUserWithEmailAndPassword(email, password)  
+                .then((userCredential) => {  
+                    // Add username to user profile  
+                    return userCredential.user.updateProfile({  
+                        displayName: username  
+                    });  
+                })  
+                .then(() => {  
+                    showPage('home');  
+                })  
+                .catch(error => {  
+                    alert(`Registration failed: ${error.message}`);  
+                });  
+        });  
+
+        // Submit Comment  
+        document.getElementById('submitComment').addEventListener('click', () => {  
+            const commentText = document.getElementById('commentText').value.trim();  
+            if (!commentText) return;  
+              
+            const user = auth.currentUser;  
+            if (!user) {  
+                alert('Please login to comment');  
+                return;  
+            }  
+              
+            db.collection('comments').add({  
+                manhwaId: currentManhwaId,  
+                authorId: user.uid,  
+                authorEmail: user.email,  
+                authorName: user.displayName || user.email.split('@')[0],  
+                text: commentText,  
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),  
+                likes: 0  
+            })  
+            .then(() => {  
+                document.getElementById('commentText').value = '';  
+                loadComments();  
+            })  
+            .catch(error => {  
+                alert(`Error posting comment: ${error.message}`);  
+            });  
+        });  
+
+        // Submit Manhwa Review (Admin)  
+        document.getElementById('manhwaForm').addEventListener('submit', (e) => {  
+            e.preventDefault();  
+              
+            const title = document.getElementById('title').value;  
+            const description = document.getElementById('description').value;  
+            const imageUrl = document.getElementById('imageUrl').value;  
+            const rating = parseFloat(document.getElementById('rating').value);  
+            const genres = document.getElementById('genres').value;  
+            const tags = document.getElementById('tags').value;  
+              
+            db.collection('manhwas').add({  
+                title,  
+                description,  
+                imageUrl,  
+                rating,  
+                genres,  
+                tags,  
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()  
+            })  
+            .then(() => {  
+                alert('Manhwa review added successfully!');  
+                document.getElementById('manhwaForm').reset();  
+                loadExistingManhwas();  
+            })  
+            .catch(error => {  
+                alert(`Error adding review: ${error.message}`);  
+            });  
+        });  
+
+        // Load Existing Manhwas (Admin)  
+        function loadExistingManhwas() {  
+            const manhwaList = document.getElementById('manhwaList');  
+            manhwaList.innerHTML = '<div class="loading">Loading existing reviews...</div>';  
+              
+            db.collection('manhwas')  
+                .orderBy('createdAt', 'desc')  
+                .get()  
+                .then(snapshot => {  
+                    manhwaList.innerHTML = '';  
+                      
+                    if (snapshot.empty) {  
+                        manhwaList.innerHTML = '<div class="no-results">No manhwa reviews found.</div>';  
+                        return;  
+                    }  
+                      
+                    snapshot.forEach(doc => {  
+                        const manhwa = doc.data();  
+                        const listItem = document.createElement('div');  
+                        listItem.className = 'manhwa-list-item';  
+                        listItem.innerHTML = `  
+                            <h3>${manhwa.title}</h3>  
+                            <p>${manhwa.description.substring(0, 100)}...</p>  
+                            <div class="manhwa-list-actions">  
+                                <button class="edit-btn" data-id="${doc.id}">Edit</button>  
+                                <button class="delete-btn" data-id="${doc.id}">Delete</button>  
+                            </div>  
+                        `;  
+                        manhwaList.appendChild(listItem);  
+                    });  
+                })  
+                .catch(error => {  
+                    manhwaList.innerHTML = `<div class="error">Error loading reviews: ${error.message}</div>`;  
+                });  
+        }  
+
+        // Initialize the app  
+        showPage('home');  
+    </script>  
+</body>  
+</html>
